@@ -2,6 +2,18 @@
 
 [Home](README.md) · [User manual](MANUAL.md) · [All releases](https://github.com/pavillavic/bridge-by-kope/releases)
 
+## [0.6.0 Alpha](https://github.com/pavillavic/bridge-by-kope/releases/tag/v0.6.0-dev)
+
+- **Local ADB** now takes you through **Connection → File → Install**. Once connected, you can browse Downloads and check the destination before installing.
+- **Search installers** by name or filter by APK, XAPK, APKM or APKS. Use **Select several** to queue files from the same folder.
+- **XAPK selection** uses the filename in the folder view. Android’s document picker can also open an XAPK that a provider labels as ZIP.
+- **Connection recovery** looks for the current local ADB port after a failed connection. If the final response is lost, bridge checks the installed package and version before you decide whether to retry.
+- **Installation errors** offer actions for the problem at hand, including choosing another file, opening app settings and managing storage.
+- **Quick Settings** has an optional **bridge · ADB** shortcut to Installer.
+- **App icon** offers Automatic, Light and Dark independently of the in-app theme. The new startup animation draws the initial and moves the full logo into the header.
+
+[Installer guide](MANUAL.md#installer) · [English screenshots](GALLERY.md)
+
 ## [0.5.0 Alpha](https://github.com/pavillavic/bridge-by-kope/releases/tag/v0.5.0-dev)
 
 - KopeLab is now **bridge by kope**. Install the update over KopeLab to keep your settings and saved pairings.

@@ -1,6 +1,6 @@
 # bridge by kope user manual
 
-**Android 11+ · Alpha 0.5.0** · [Download the APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.5.0-dev/bridge-by-kope-0.5.0-dev.apk) · [All 26 screenshots](GALLERY.md) · [Home](README.md) · [Changelog](CHANGELOG.md)
+**Android 11+ · Alpha 0.6.0** · [Download the APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.6.0-dev/bridge-by-kope-0.6.0-dev.apk) · [All 34 screenshots](GALLERY.md) · [Home](README.md) · [Changelog](CHANGELOG.md)
 
 [First launch and Home](#first-launch-and-home) · [Screen mirroring and remote control](#screen-mirroring-and-remote-control) · [ADB and Platform Tools](#adb-and-platform-tools) · [Samsung DeX and secondary displays](#samsung-dex-and-secondary-displays) · [Installer](#installer) · [Duplicates](#duplicates) · [Apps and stores](#apps-and-stores) · [Monitor](#monitor) · [Files](#files) · [Diagnostics](#diagnostics) · [Activity and logs](#activity-and-logs) · [Settings, permissions and help](#settings-permissions-and-help) · [ADB operation reference](#adb-operation-reference)
 
@@ -12,6 +12,7 @@
 | See or control another Android over a cable | [Control → Connect by USB OTG](#connect-by-usb-otg) | USB host support on the viewer, a data cable and USB debugging on the other phone |
 | Work with two remote devices | [Control → Two devices](#virtual-display-and-multiview) | Two separately paired Wi-Fi devices |
 | Use ADB on the phone in my hand | [Devices → Wireless debugging](#pair-this-phone-with-local-adb) | Wi-Fi and a one-time pairing with bridge by kope on this phone |
+| Install through ADB on this phone | [Installer → Local ADB](#install-on-this-phone-with-local-adb) | Primary profile, Wi-Fi and a local pairing |
 | Install from storage | [Installer → Android](#select-and-check-packages) | Access to the selected package and Android’s installation permission |
 | Use a Termux pairing to install an app | [Installer → Termux](#choose-the-installation-method) | Termux, its Android tools package and command access for bridge by kope |
 | Use a connected monitor or TV | [Samsung DeX and secondary displays](#samsung-dex-and-secondary-displays) | An active display that Android allows apps to use |
@@ -20,12 +21,12 @@
 
 ## First launch and Home
 
-- **Welcome.** The animated bridge by kope name moves into the header. Tap during startup to skip the animation. On the welcome screen, use the sun or moon to switch the theme and the globe to choose a language.
+- **Welcome.** The lime “b” forms first. The rest of the name slides into place and the logo moves into the header. Tap during startup to skip the animation. On the welcome screen, use the sun or moon to switch the theme and the globe to choose a language.
 - **Get started** opens three choices. **Basic use → Go to home** opens the local tools. **Local ADB → Connect ADB** opens this phone’s wireless debugging setup. **Another Android → Control** opens the remote device tools. **Skip for now** dismisses setup. Reopen it from **Settings → First launch**.
 - **Device row.** Read the phone name, profile and Local or ADB status. Tap the row to open Devices. Select **Another Android** there for Control or **Connect by USB OTG** for the cable setup.
 - **Readings.** The battery, RAM and storage cards show recent trends. Tap this area to open Monitor. A dash means a value is unavailable.
 - **Main shortcuts.** Below the device readings, open Control, Installer or Duplicates. Scroll down for Apps and Stores, Devices and Advanced, then Files and Activity.
-- **Navigation.** Use Home, Control, Install and Apps in the bottom bar. Tap **Search tools** to find another tool. Use Back to return one step. In Settings, turn off **Liquid glass navigation** for a solid background.
+- **Navigation.** The main navigation bar offers Home, Control, Install and Apps. In the Local ADB installer, the bottom button shows the action for the current step. Tap the header logo to return Home. Tap **Search tools** to find another tool. Use Back to return one step. In Settings, turn off **Liquid glass navigation** for a solid background.
 - **Header shortcuts.** On Home, tap the information icon for Info or the gear for Settings. Inside a tool, these icons open a help or settings panel. Tap **Close** to return to your task.
 
 ## Screen mirroring and remote control
@@ -44,7 +45,7 @@
 
 *English interface · Sample pairing and connection details*
 
-| **Screen mirroring**<br><a href="images/0.5.0/pairing.png"><img src="images/0.5.0/pairing.png" width="240" alt="Pair another Android over Wi-Fi or select USB OTG"></a> | **Remote control**<br><a href="images/0.5.0/remote-control.png"><img src="images/0.5.0/remote-control.png" width="240" alt="Video profiles and switches for touch and keyboard, audio, recording and virtual display"></a> |
+| **Screen mirroring**<br><a href="images/0.6.0/pairing.png"><img src="images/0.6.0/pairing.png" width="240" alt="Pair another Android over Wi-Fi or select USB OTG"></a> | **Remote control**<br><a href="images/0.6.0/remote-control.png"><img src="images/0.6.0/remote-control.png" width="240" alt="Video profiles and switches for touch and keyboard, audio, recording and virtual display"></a> |
 | :---: | :---: |
 
 **If pairing is unavailable**, check that the address belongs to a different device on the private network. bridge by kope accepts private IPv4 addresses and ports from 1024 to 65535. For example, if the dialog shows `192.168.2.20:41234`, enter `192.168.2.20` in the address field and `41234` in the pairing port field. Use the current code from that same dialog. After pairing, switch to the port on the main wireless debugging page.
@@ -92,7 +93,7 @@ In the paired device panel, scroll sideways through **Video quality** to see all
 
 ## ADB and Platform Tools
 
-bridge by kope includes an ADB client for Android. **Devices** connects to this phone, **Control** connects to another Android, and **Installer → Termux** uses Termux’s own Android tools. The sections below list the ADB operations exposed by bridge by kope 0.5.0. The terminal accepts Android shell commands on the connected phone.
+bridge by kope includes an ADB client for Android. **Devices** connects to this phone, **Control** connects to another Android, and **Installer → Termux** uses Termux’s own Android tools. The sections below list the ADB operations exposed by bridge by kope 0.6.0. The terminal accepts Android shell commands on the connected phone.
 
 ### Pair this phone with local ADB
 
@@ -146,27 +147,39 @@ Open **Advanced → ADB tools**. Connect local ADB in **Devices** to access syst
 
 *English interface · Sample device data*
 
-| **Samsung DeX**<br><a href="images/0.5.0/dex.png"><img src="images/0.5.0/dex.png" width="240" alt="Samsung DeX settings and secondary display controls"></a> | **Advanced ADB**<br><a href="images/0.5.0/adb-tools.png"><img src="images/0.5.0/adb-tools.png" width="240" alt="Local ADB connection instructions and secondary displays"></a> |
+| **Samsung DeX**<br><a href="images/0.6.0/dex.png"><img src="images/0.6.0/dex.png" width="240" alt="Samsung DeX settings and secondary display controls"></a> | **Advanced ADB**<br><a href="images/0.6.0/adb-tools.png"><img src="images/0.6.0/adb-tools.png" width="240" alt="Local ADB connection instructions and secondary displays"></a> |
 | :---: | :---: |
 
 ## Installer
 
-Open **Home → Installer**. Check **Device** before selecting a file. The default is this phone. Use **Choose device** to select a paired Android over Wi-Fi or an authorized USB device. A remote selection uses **Remote ADB · Primary profile**. Switch back to this phone to use Android, Local ADB or Termux.
+Open **Home → Installer** or tap **Install** in the navigation bar. Check the method and destination first. bridge remembers your last method on this phone. If you see the **Local ADB** button at the top, tap it to switch to **Android** or **Termux**, or to pick a different device.
+
+### Install on this phone with Local ADB
+
+1. **Connection.** Select **Local ADB** on the primary profile. If this is your first time, open **Manual connection** for [pairing instructions](#pair-this-phone-with-local-adb). Use the pairing port and six-digit code from the same dialog. Once paired, leave **Connect automatically** on to let bridge find the current connection port.
+2. **File.** Once connected, Installer opens **Downloads**. Type part of a filename in **Search installers** or choose **APK**, **XAPK**, **APKM** or **APKS**. Tap **All** to clear the format filter. Use the refresh arrow if a download just finished.
+3. **Install.** Tap a file to prepare it. Check the destination, package ID, version code, size and number of APK parts. Tap **Install** once to submit it. Installing can update an existing app. Keep bridge open while the queue runs.
+
+| **Local ADB**<br><a href="images/0.6.0/install.png"><img src="images/0.6.0/install.png" width="240" alt="Local ADB"></a> | **Installer files**<br><a href="images/0.6.0/downloads.png"><img src="images/0.6.0/downloads.png" width="240" alt="Installer files"></a> |
+| :---: | :---: |
+| **Multiple selection**<br><a href="images/0.6.0/multiple.png"><img src="images/0.6.0/multiple.png" width="240" alt="Multiple selection"></a> | **Ready to install**<br><a href="images/0.6.0/review.png"><img src="images/0.6.0/review.png" width="240" alt="Ready to install"></a> |
+
+**Already paired?** Tap **Open wireless debugging**, turn it on in Android and return to bridge. If necessary, tap **Already on? Retry**. For manual reconnection, use the connection port on the main Wireless debugging screen. The pairing dialog shows a different port.
 
 ### Select and check packages
 
-1. Tap **Choose file**. Select a folder to see only APK, APKM, XAPK and APKS files. Use **Browse with Android** for other locations. Add up to 20 items. The queue flags repeated selections.
-2. Follow the preparation progress for each row. Open **Review** to inspect the filename, package ID, version, size, APK count and any expansion-file requirement.
-3. For **Local ADB**, use **Open wireless debugging** if prompted. Return to Installer and check the selected device. When the package is ready, tap **Install**. This can update an existing app.
-4. For methods that show **Review installation**, check the device, method and versions. Choose **Install** or **Cancel**. Keep bridge by kope open while the queue runs.
-5. Follow the progress through preparation, installation, Android confirmation and the final result. If an item fails, the queue stops. Review the reported cause before continuing.
+- **Select several** lets you mark more than one file. Tap **Add files** to bring them into the queue. You can prepare up to 20 files. For a batch, check the number on **Install**. You can also install an individual ready item.
+- **Change folder** opens Android’s folder picker. Choose a folder and allow access. The in-app list shows folders and supported installer filenames. Use **Parent folder** to return to the parent or **Downloads** to return to the local list when available.
+- **Can’t find your file? → Browse with Android** opens the system picker. An XAPK may have a ZIP icon. Select it if the actual filename ends in `.xapk`. The system picker may also list other file types. bridge checks the filename before adding it to the queue.
+- With **Android**, **Termux** or a remote target, start with **Choose file**. If you see **Review installation**, confirm the device, method and selected packages before proceeding. Android may ask for permission or confirmation.
+- For **another Android**, select the device row and choose a paired Wi-Fi device or an authorized USB device. Check **Remote ADB · Primary profile** before sending files. Select **This phone** to return to the local methods.
 
 | Format | What to select |
 | --- | --- |
 | APK | One standalone Android package. Android checks the signed app before installation. |
 | APKM | A compatible archive with a single base APK and its matching splits. |
 | APKS | A compatible APK set, including sets exported by bridge by kope. Choose a single device variant. Complex split indexes such as `toc.pb` are unsupported. |
-| XAPK | A compatible package with matching APK parts. For expansion files, the XAPK must include a matching manifest. Select **Local ADB** when the review lists OBB files. |
+| XAPK | A compatible package with matching APK parts. A split index can omit the base when Android identifies it in the package. For expansion files, the XAPK must include a matching manifest. Select **Local ADB** when the review lists OBB files. |
 
 **Package checks.** bridge by kope checks the container, entry names, base APK, duplicate parts, package IDs, versions and signing information. It selects recognized CPU architecture, screen density and language splits for the selected device. Keep one version of an app per installation batch. Each package set can contain up to 128 APKs and two OBB files within a 2 GiB limit. Free space can reduce the effective limit. Encrypted archives and ambiguous variants cannot be installed.
 
@@ -175,7 +188,7 @@ Open **Home → Installer**. Check **Device** before selecting a file. The defau
 | Method | Steps |
 | --- | --- |
 | Android | Tap **Review permission** if prompted. Allow bridge by kope to install unknown apps in Android settings. Return to the retained queue and confirm each system installation prompt. |
-| Local ADB | Use the primary Android profile, user 0. Connect this phone through Devices for first-time setup. Once connected, check the queue before tapping **Install**. |
+| Local ADB | Use the primary Android profile, user 0. Use **Manual connection** or **Devices** for pairing. Check the queue before tapping **Install**. |
 | Remote ADB | Choose the other Android, verify its name and use its primary profile. For XAPK packages with expansion files, use Local ADB on the destination phone. |
 | Termux | Use the primary profile and a Termux installation with Android tools and command-result support. Follow the setup below. Termux uses its own ADB pairing. |
 
@@ -189,11 +202,25 @@ Open **Home → Installer**. Check **Device** before selecting a file. The defau
 
 ### Manage the queue and recover from errors
 
-- **Read again** repeats preparation. Reselect a file if Android’s file permission has expired. **Retry** reopens the review for a failed installation. Retries require separate confirmation.
-- **Remove** takes one row out of the queue. **Cancel operation** interrupts the current work. Previously accepted installations stay installed.
-- **Conflict or incompatible package.** Check for a newer installed version, a signing mismatch, an incompatible CPU architecture or missing APK parts. Choose one complete package for this device.
-- **Disconnected or interrupted.** Check the app’s installed version before retrying. Restore the selected ADB connection, return to the queue and review the affected item.
-- **Expansion data.** bridge by kope validates the OBB names and manifest against the app, then handles compatible expansion data after installation. Existing destination files are preserved. Check the separate OBB result even when the APK reports success.
+The queue stops when an item fails. Completed items stay installed. Check the message on the affected row before continuing.
+
+| What you see | What to do |
+| --- | --- |
+| File missing or unreadable | Try **Read again**. If the file moved or its permission expired, use **Choose another file** to replace that row. |
+| The signature differs or a newer version is installed | Open **App settings** to check the installed app. Obtain an update from the original source that matches the installed signature and version requirements. |
+| Storage is low | Select **Manage storage**. Free space for the package and extracted files, then return to Installer. |
+| Incompatible CPU, Android version or missing APK parts | Choose a complete package built for the destination. Include the matching base and splits. |
+| Connection lost before the final answer | Use **Reconnect and check**. When bridge has a pending local confirmation, it checks the package ID and version for the primary profile. **Check installed version** runs the check again. If the version is already present, you can leave it installed. If it is missing, review the selection and tap **Install** when ready. |
+| Unresolved status | **Dismiss without checking** clears the pending check. Verify the app in Android before retrying. **Retry** on a Local ADB row starts another attempt directly. |
+| Expansion data | Verify OBB data separately. A version match confirms the app version only. Existing OBB files are preserved. |
+| Remove or stop | Use the **×** or **Remove** to remove a queue entry. **Cancel operation** stops the current work. |
+
+| **Signature mismatch**<br><a href="images/0.6.0/conflict.png"><img src="images/0.6.0/conflict.png" width="240" alt="Signature mismatch"></a> | **Android installer**<br><a href="images/0.6.0/android.png"><img src="images/0.6.0/android.png" width="240" alt="Android installer"></a> |
+| :---: | :---: |
+
+### Add the Installer shortcut
+
+Open **Settings → Appearance → Add installer to Quick Settings**, or use the same action on the connection screen. Approve the system prompt when offered. You can also edit the Quick Settings panel and drag **bridge · ADB** into the active area. Tap the tile to open Installer. The wireless debugging switch remains in Android Settings.
 
 ## Duplicates
 
@@ -321,6 +348,8 @@ Open **Advanced → Diagnostics**. Review the model, Android version, API level,
 | Where | What you can do |
 | --- | --- |
 | **Settings → Appearance** | Choose **System** to follow Android, **Light** for the light palette or **Dark** for the Onyx palette. The selected preference is saved. |
+| **Settings → Appearance → App icon** | **Automatic** follows the phone’s light or dark mode independently of the interface theme. Select **Light** for Ópalo or **Dark** for Ónix to keep a fixed icon. The launcher can take a moment to refresh. |
+| **Settings → Appearance → Add installer to Quick Settings** | [Add the bridge · ADB tile](#add-the-installer-shortcut) to open Installer from the notification shade. |
 | **Settings → Language** | Choose **Use device language**, English, Spanish, French, German, Brazilian Portuguese, Simplified Chinese, Japanese or Russian. English is the fallback. |
 | **Settings → Permissions** | Open **App settings** to inspect Android permissions and storage. **Installer** opens permission to install unknown apps. **Local ADB** opens Devices, **USB** opens the USB panel and **Termux** opens Installer for command access. |
 | **Settings → About** | Read the release stage, version, Android requirement and author credit. Open the DM Sans or scrcpy license, scroll through it and tap **Close**. |
@@ -329,6 +358,9 @@ Open **Advanced → Diagnostics**. Review the model, Android version, API level,
 | **Settings → Replay launch** | Return Home and replay the launch animation. |
 | **Inside a tool → Info** | Read instructions for the current task. The screen-sharing panels include session privacy information. Installer explains Android’s confirmation prompt. |
 | **Inside a tool → Settings** | Change appearance or language and open bridge by kope’s Android app settings. Close the panel to return to the tool. |
+
+| **Settings**<br><a href="images/0.6.0/settings.png"><img src="images/0.6.0/settings.png" width="240" alt="Settings"></a> | **App icon**<br><a href="images/0.6.0/icons.png"><img src="images/0.6.0/icons.png" width="240" alt="App icon"></a> |
+| :---: | :---: |
 
 ## ADB operation reference
 
@@ -350,10 +382,11 @@ These are the Android services and command families behind the actions in this m
 | Request a normal restart | ADB reboot service | Local ADB controls → Restart phone |
 | List remote packages | `pm list packages` | Apps → Choose device → Find package |
 | Copy to a paired Android | ADB file sync | Files → Send → Paired devices |
+| List installers in Downloads | `find` and file metadata in the phone’s public Download directory | Filename, format, size and date where available |
 | Create an installation | `pm install-create` | Local ADB and Termux installation sessions |
 | Stream APK parts | `pm install-write` | Base APK and split APKs |
 | Finish or abandon a session | `pm install-commit`, `pm install-abandon` | Installation result and cleanup |
-| Check installation | `pm list packages` with version codes for user 0 | Installed-version verification |
+| Check installation | `pm list packages --user 0 --show-versioncode` | Confirm the expected package and version, including after a lost reply |
 | Handle XAPK expansion data | Destination checks, directory creation, exclusive file creation, transfer and size checks | Local ADB expansion-file step |
 | Use Termux’s ADB client | `adb connect`, `get-state`, `shell -T` and a SHA-256 check of each part | Termux installation method |
 | Read CPU counters and clocks | `/proc/stat` and CPU frequency entries | Total CPU, per-core activity and frequencies |
