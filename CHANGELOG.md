@@ -2,6 +2,21 @@
 
 [Home](README.md) · [User manual](MANUAL.md) · [All releases](https://github.com/pavillavic/bridge-by-kope/releases)
 
+## [0.7.0 Alpha](https://github.com/pavillavic/bridge-by-kope/releases/tag/v0.7.0-dev) · 2026-12-30
+
+### Added
+
+- Automatic GitHub update checks on app open and manual checks in **Settings → Updates**.
+- Release highlights, download size and progress, with options to postpone, cancel or retry.
+- Package and signature checks before handing an update to Android for confirmation.
+
+### Changed
+
+- The app appears as **Bridge** in Android’s app list. The in-app logo retains **by kope**.
+- **Settings → About** now includes the kope™ credit, copyright notice, freeware terms and third-party notices alongside the DM Sans and scrcpy licenses.
+
+[Update guide](MANUAL.md#update-bridge) · [Screenshots](GALLERY.md#in-app-updates)
+
 ## [0.6.0 Alpha](https://github.com/pavillavic/bridge-by-kope/releases/tag/v0.6.0-dev)
 
 - **Local ADB** now takes you through **Connection → File → Install**. Once connected, you can browse Downloads and check the destination before installing.

@@ -1,8 +1,8 @@
 # bridge by kope user manual
 
-**Android 11+ · Alpha 0.6.0** · [Download the APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.6.0-dev/bridge-by-kope-0.6.0-dev.apk) · [All 34 screenshots](GALLERY.md) · [Home](README.md) · [Changelog](CHANGELOG.md)
+**Android 11+ · Alpha 0.7.0** · [Download the APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.7.0-dev/bridge-by-kope-0.7.0-dev.apk) · [All 39 screenshots](GALLERY.md) · [Home](README.md) · [Changelog](CHANGELOG.md)
 
-[First launch and Home](#first-launch-and-home) · [Screen mirroring and remote control](#screen-mirroring-and-remote-control) · [ADB and Platform Tools](#adb-and-platform-tools) · [Samsung DeX and secondary displays](#samsung-dex-and-secondary-displays) · [Installer](#installer) · [Duplicates](#duplicates) · [Apps and stores](#apps-and-stores) · [Monitor](#monitor) · [Files](#files) · [Diagnostics](#diagnostics) · [Activity and logs](#activity-and-logs) · [Settings, permissions and help](#settings-permissions-and-help) · [ADB operation reference](#adb-operation-reference)
+[First launch and Home](#first-launch-and-home) · [Update Bridge](#update-bridge) · [Screen mirroring and remote control](#screen-mirroring-and-remote-control) · [ADB and Platform Tools](#adb-and-platform-tools) · [Samsung DeX and secondary displays](#samsung-dex-and-secondary-displays) · [Installer](#installer) · [Duplicates](#duplicates) · [Apps and stores](#apps-and-stores) · [Monitor](#monitor) · [Files](#files) · [Diagnostics](#diagnostics) · [Activity and logs](#activity-and-logs) · [Settings, permissions and help](#settings-permissions-and-help) · [ADB operation reference](#adb-operation-reference)
 
 ### Choose a connection
 
@@ -21,6 +21,8 @@
 
 ## First launch and Home
 
+Look for **Bridge** in your app list. The full **bridge by kope** logo appears inside the app.
+
 - **Welcome.** The lime “b” forms first. The rest of the name slides into place and the logo moves into the header. Tap during startup to skip the animation. On the welcome screen, use the sun or moon to switch the theme and the globe to choose a language.
 - **Get started** opens three choices. **Basic use → Go to home** opens the local tools. **Local ADB → Connect ADB** opens this phone’s wireless debugging setup. **Another Android → Control** opens the remote device tools. **Skip for now** dismisses setup. Reopen it from **Settings → First launch**.
 - **Device row.** Read the phone name, profile and Local or ADB status. Tap the row to open Devices. Select **Another Android** there for Control or **Connect by USB OTG** for the cable setup.
@@ -28,6 +30,27 @@
 - **Main shortcuts.** Below the device readings, open Control, Installer or Duplicates. Scroll down for Apps and Stores, Devices and Advanced, then Files and Activity.
 - **Navigation.** The main navigation bar offers Home, Control, Install and Apps. In the Local ADB installer, the bottom button shows the action for the current step. Tap the header logo to return Home. Tap **Search tools** to find another tool. Use Back to return one step. In Settings, turn off **Liquid glass navigation** for a solid background.
 - **Header shortcuts.** On Home, tap the information icon for Info or the gear for Settings. Inside a tool, these icons open a help or settings panel. Tap **Close** to return to your task.
+
+## Update Bridge
+
+**Coming from 0.6.0 or earlier.** Download [the 0.7.0 APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.7.0-dev/bridge-by-kope-0.7.0-dev.apk) on the phone, open it and choose **Update**. If Android asks, allow the app you used to open the file to install apps. You can keep the existing installation. Open **Bridge** once the update finishes.
+
+### Check for a new version
+
+- **Automatic.** Bridge checks the latest public GitHub release when you open or return to the app. If a newer version is available, the prompt waits until the opening animation finishes and Home is free. An unsuccessful automatic check stays out of the way.
+- **Manual.** Open **Settings → Updates → Check for updates**. The card shows your version and the result. Turn off **Check when bridge opens** to stop automatic checks. Manual checks still work.
+- **Later.** Dismiss the prompt to keep using Bridge. Choose **View update** in Settings to return to the offer. You may see it again when you reopen the app.
+
+### Download and confirm
+
+1. Review the changes, version and download size. Select **Update now** to continue.
+2. If asked, tap **Open settings**, allow Bridge to install apps and return to Bridge.
+3. Follow the progress in the app. Tap **Cancel** during the download to stop it. The APK is stored temporarily in the app’s private cache.
+4. Bridge checks the file size, SHA-256 digest, package ID, version, build number and signing certificate. Confirm the update when Android asks.
+
+**If something goes wrong.** If GitHub is unavailable, check your connection and try again later. For a failed download, also check free space. If verification fails, Bridge stops before installation. Check the release again and retry with a fresh download. If Android closes the installer, open **Settings → About** to see the installed version.
+
+[See the updater in both themes](GALLERY.md#in-app-updates) · [Release notes](https://github.com/pavillavic/bridge-by-kope/releases/tag/v0.7.0-dev) · [SHA-256](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.7.0-dev/SHA256SUMS.txt)
 
 ## Screen mirroring and remote control
 
@@ -45,7 +68,7 @@
 
 *English interface · Sample pairing and connection details*
 
-| **Screen mirroring**<br><a href="images/0.6.0/pairing.png"><img src="images/0.6.0/pairing.png" width="240" alt="Pair another Android over Wi-Fi or select USB OTG"></a> | **Remote control**<br><a href="images/0.6.0/remote-control.png"><img src="images/0.6.0/remote-control.png" width="240" alt="Video profiles and switches for touch and keyboard, audio, recording and virtual display"></a> |
+| **Screen mirroring**<br><a href="images/0.7.0/pairing.png"><img src="images/0.7.0/pairing.png" width="240" alt="Pair another Android over Wi-Fi or select USB OTG"></a> | **Remote control**<br><a href="images/0.7.0/remote-control.png"><img src="images/0.7.0/remote-control.png" width="240" alt="Video profiles and switches for touch and keyboard, audio, recording and virtual display"></a> |
 | :---: | :---: |
 
 **If pairing is unavailable**, check that the address belongs to a different device on the private network. bridge by kope accepts private IPv4 addresses and ports from 1024 to 65535. For example, if the dialog shows `192.168.2.20:41234`, enter `192.168.2.20` in the address field and `41234` in the pairing port field. Use the current code from that same dialog. After pairing, switch to the port on the main wireless debugging page.
@@ -93,7 +116,7 @@ In the paired device panel, scroll sideways through **Video quality** to see all
 
 ## ADB and Platform Tools
 
-bridge by kope includes an ADB client for Android. **Devices** connects to this phone, **Control** connects to another Android, and **Installer → Termux** uses Termux’s own Android tools. The sections below list the ADB operations exposed by bridge by kope 0.6.0. The terminal accepts Android shell commands on the connected phone.
+bridge by kope includes an ADB client for Android. **Devices** connects to this phone, **Control** connects to another Android, and **Installer → Termux** uses Termux’s own Android tools. The sections below list the ADB operations exposed by bridge by kope 0.7.0. The terminal accepts Android shell commands on the connected phone.
 
 ### Pair this phone with local ADB
 
@@ -147,7 +170,7 @@ Open **Advanced → ADB tools**. Connect local ADB in **Devices** to access syst
 
 *English interface · Sample device data*
 
-| **Samsung DeX**<br><a href="images/0.6.0/dex.png"><img src="images/0.6.0/dex.png" width="240" alt="Samsung DeX settings and secondary display controls"></a> | **Advanced ADB**<br><a href="images/0.6.0/adb-tools.png"><img src="images/0.6.0/adb-tools.png" width="240" alt="Local ADB connection instructions and secondary displays"></a> |
+| **Samsung DeX**<br><a href="images/0.7.0/dex.png"><img src="images/0.7.0/dex.png" width="240" alt="Samsung DeX settings and secondary display controls"></a> | **Advanced ADB**<br><a href="images/0.7.0/adb-tools.png"><img src="images/0.7.0/adb-tools.png" width="240" alt="Local ADB connection instructions and secondary displays"></a> |
 | :---: | :---: |
 
 ## Installer
@@ -160,9 +183,9 @@ Open **Home → Installer** or tap **Install** in the navigation bar. Check the 
 2. **File.** Once connected, Installer opens **Downloads**. Type part of a filename in **Search installers** or choose **APK**, **XAPK**, **APKM** or **APKS**. Tap **All** to clear the format filter. Use the refresh arrow if a download just finished.
 3. **Install.** Tap a file to prepare it. Check the destination, package ID, version code, size and number of APK parts. Tap **Install** once to submit it. Installing can update an existing app. Keep bridge open while the queue runs.
 
-| **Local ADB**<br><a href="images/0.6.0/install.png"><img src="images/0.6.0/install.png" width="240" alt="Local ADB"></a> | **Installer files**<br><a href="images/0.6.0/downloads.png"><img src="images/0.6.0/downloads.png" width="240" alt="Installer files"></a> |
+| **Local ADB**<br><a href="images/0.7.0/install.png"><img src="images/0.7.0/install.png" width="240" alt="Local ADB"></a> | **Installer files**<br><a href="images/0.7.0/downloads.png"><img src="images/0.7.0/downloads.png" width="240" alt="Installer files"></a> |
 | :---: | :---: |
-| **Multiple selection**<br><a href="images/0.6.0/multiple.png"><img src="images/0.6.0/multiple.png" width="240" alt="Multiple selection"></a> | **Ready to install**<br><a href="images/0.6.0/review.png"><img src="images/0.6.0/review.png" width="240" alt="Ready to install"></a> |
+| **Multiple selection**<br><a href="images/0.7.0/multiple.png"><img src="images/0.7.0/multiple.png" width="240" alt="Multiple selection"></a> | **Ready to install**<br><a href="images/0.7.0/review.png"><img src="images/0.7.0/review.png" width="240" alt="Ready to install"></a> |
 
 **Already paired?** Tap **Open wireless debugging**, turn it on in Android and return to bridge. If necessary, tap **Already on? Retry**. For manual reconnection, use the connection port on the main Wireless debugging screen. The pairing dialog shows a different port.
 
@@ -215,7 +238,7 @@ The queue stops when an item fails. Completed items stay installed. Check the me
 | Expansion data | Verify OBB data separately. A version match confirms the app version only. Existing OBB files are preserved. |
 | Remove or stop | Use the **×** or **Remove** to remove a queue entry. **Cancel operation** stops the current work. |
 
-| **Signature mismatch**<br><a href="images/0.6.0/conflict.png"><img src="images/0.6.0/conflict.png" width="240" alt="Signature mismatch"></a> | **Android installer**<br><a href="images/0.6.0/android.png"><img src="images/0.6.0/android.png" width="240" alt="Android installer"></a> |
+| **Signature mismatch**<br><a href="images/0.7.0/conflict.png"><img src="images/0.7.0/conflict.png" width="240" alt="Signature mismatch"></a> | **Android installer**<br><a href="images/0.7.0/android.png"><img src="images/0.7.0/android.png" width="240" alt="Android installer"></a> |
 | :---: | :---: |
 
 ### Add the Installer shortcut
@@ -350,16 +373,17 @@ Open **Advanced → Diagnostics**. Review the model, Android version, API level,
 | **Settings → Appearance** | Choose **System** to follow Android, **Light** for the light palette or **Dark** for the Onyx palette. The selected preference is saved. |
 | **Settings → Appearance → App icon** | **Automatic** follows the phone’s light or dark mode independently of the interface theme. Select **Light** for Ópalo or **Dark** for Ónix to keep a fixed icon. The launcher can take a moment to refresh. |
 | **Settings → Appearance → Add installer to Quick Settings** | [Add the bridge · ADB tile](#add-the-installer-shortcut) to open Installer from the notification shade. |
+| **Settings → Updates** | [Check for a new version](#update-bridge), review the changes or turn automatic checks on or off. |
 | **Settings → Language** | Choose **Use device language**, English, Spanish, French, German, Brazilian Portuguese, Simplified Chinese, Japanese or Russian. English is the fallback. |
 | **Settings → Permissions** | Open **App settings** to inspect Android permissions and storage. **Installer** opens permission to install unknown apps. **Local ADB** opens Devices, **USB** opens the USB panel and **Termux** opens Installer for command access. |
-| **Settings → About** | Read the release stage, version, Android requirement and author credit. Open the DM Sans or scrcpy license, scroll through it and tap **Close**. |
+| **Settings → About** | Check the version, Android requirement and copyright notice. Open **Freeware terms**, **Third-party notices**, **DM Sans** or **scrcpy** to read the terms offline. Tap **Close** to return. |
 | **Settings → Help** or **Home → Info** | Open First launch, Module guides, Permissions, Connect ADB or About. Each module guide links directly to its tool. |
 | **Settings → First launch** | Repeat the welcome and connection choices. **Skip for now** returns to the previous page when the guide was opened from there. |
 | **Settings → Replay launch** | Return Home and replay the launch animation. |
 | **Inside a tool → Info** | Read instructions for the current task. The screen-sharing panels include session privacy information. Installer explains Android’s confirmation prompt. |
 | **Inside a tool → Settings** | Change appearance or language and open bridge by kope’s Android app settings. Close the panel to return to the tool. |
 
-| **Settings**<br><a href="images/0.6.0/settings.png"><img src="images/0.6.0/settings.png" width="240" alt="Settings"></a> | **App icon**<br><a href="images/0.6.0/icons.png"><img src="images/0.6.0/icons.png" width="240" alt="App icon"></a> |
+| **Settings**<br><a href="images/0.7.0/settings.png"><img src="images/0.7.0/settings.png" width="240" alt="Settings"></a> | **App icon**<br><a href="images/0.7.0/icons.png"><img src="images/0.7.0/icons.png" width="240" alt="App icon"></a> |
 | :---: | :---: |
 
 ## ADB operation reference
