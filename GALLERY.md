@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>English</strong> · <a href="GALLERY.es.md">Español</a>
+</p>
+
 # bridge by kope screenshot gallery
 
 **Alpha 0.7.0 · 39 screenshots**

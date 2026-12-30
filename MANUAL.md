@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>English</strong> · <a href="MANUAL.es.md">Español</a>
+</p>
+
 # bridge by kope user manual
 
 **Android 11+ · Alpha 0.7.0** · [Download the APK](https://github.com/pavillavic/bridge-by-kope/releases/download/v0.7.0-dev/bridge-by-kope-0.7.0-dev.apk) · [All 39 screenshots](GALLERY.md) · [Home](README.md) · [Changelog](CHANGELOG.md)

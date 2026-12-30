@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>English</strong> · <a href="README.es.md">Español</a>
+</p>
+
 <picture>
   <source media="(max-width: 600px)" srcset="images/brand/bridge-mobile.jpg">
   <img width="100%" src="images/brand/bridge-cover.jpg" alt="bridge by kope — Mirror screens, install apps and manage devices from your phone.">

@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>English</strong> · <a href="CHANGELOG.es.md">Español</a>
+</p>
+
 # bridge by kope changelog
 
 [Home](README.md) · [User manual](MANUAL.md) · [All releases](https://github.com/pavillavic/bridge-by-kope/releases)
